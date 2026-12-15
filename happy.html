@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>З Днем народження, Анно! 🎉</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Georgia', serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 30%, #fbc2eb 60%, #a18cd1 100%);
+    background-size: 300% 300%;
+    animation: gradientMove 12s ease infinite;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #4a2c5a;
+    text-align: center;
+  }
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Конфеті */
+  .confetti {
+    position: fixed;
+    width: 10px; height: 10px;
+    top: -10px;
+    z-index: 999;
+    opacity: 0.9;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Пелюстки */
+  .petal {
+    position: fixed;
+    font-size: 22px;
+    top: -40px;
+    z-index: 998;
+    animation: fallPetal linear forwards;
+    pointer-events: none;
+  }
+  @keyframes fallPetal {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* Головний заголовок */
+  .hero {
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(12px);
+    border-radius: 40px;
+    padding: 50px 30px;
+    box-shadow: 0 20px 60px rgba(161, 140, 209, 0.35);
+    border: 2px solid rgba(255,255,255,0.8);
+    animation: popIn 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  .cake {
+    font-size: 90px;
+    display: inline-block;
+    animation: cakeBounce 2s ease-in-out infinite;
+  }
+  @keyframes cakeBounce {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-18px) rotate(3deg); }
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    margin: 20px 0 10px;
+    background: linear-gradient(90deg, #ff6b9d, #c44dff, #6b9dff, #ff6b9d);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+  @keyframes shine {
+    to { background-position: 300% center; }
+  }
+
+  .subtitle {
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    color: #7a4a8a;
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  /* Лічильник */
+  .counter-box {
+    display: inline-block;
+    margin-top: 25px;
+    background: linear-gradient(135deg, #ff6b9d, #c44dff);
+    color: #fff;
+    padding: 18px 36px;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(196, 77, 255, 0.4);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  #seconds { font-size: 1.6rem; font-weight: 900; }
+
+  /* Картки */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+    margin-top: 50px;
+  }
+  .card {
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(8px);
+    border-radius: 28px;
+    padding: 30px 22px;
+    box-shadow: 0 12px 40px rgba(161, 140, 209, 0.25);
+    border: 2px solid rgba(255,255,255,0.9);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  .card.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .card:hover {
+    transform: translateY(-12px) scale(1.04);
+    box-shadow: 0 22px 55px rgba(196, 77, 255, 0.4);
+  }
+  .card .emoji {
+    font-size: 50px;
+    display: block;
+    margin-bottom: 14px;
+    animation: wiggle 3s ease-in-out infinite;
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+  }
+  .card h3 {
+    font-size: 1.25rem;
+    color: #c44dff;
+    margin-bottom: 10px;
+  }
+  .card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #5a3a6a;
+  }
+
+  /* Кнопка-сюрприз */
+  .surprise-btn {
+    margin-top: 50px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    padding: 20px 50px;
+    border: none;
+    border-radius: 60px;
+    background: linear-gradient(135deg, #ff6b9d, #ffb86b, #c44dff);
+    background-size: 200% auto;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 12px 35px rgba(255, 107, 157, 0.5);
+    transition: all 0.3s;
+    animation: shine 3s linear infinite;
+  }
+  .surprise-btn:hover {
+    transform: scale(1.08) rotate(-2deg);
+    box-shadow: 0 18px 50px rgba(196, 77, 255, 0.6);
+  }
+  .surprise-btn:active {
+    transform: scale(0.96);
+  }
+
+  /* Приховане послання */
+  #secret {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.8s ease, opacity 0.8s ease, margin 0.8s ease;
+    opacity: 0;
+    margin-top: 0;
+  }
+  #secret.open {
+    max-height: 600px;
+    opacity: 1;
+    margin-top: 30px;
+  }
+  .secret-inner {
+    background: linear-gradient(135deg, rgba(255,107,157,0.85), rgba(196,77,255,0.85));
+    color: #fff;
+    border-radius: 30px;
+    padding: 40px 30px;
+    font-size: 1.25rem;
+    line-height: 1.9;
+    box-shadow: 0 20px 60px rgba(196, 77, 255, 0.5);
+    border: 3px dashed rgba(255,255,255,0.7);
+    animation: popIn 0.9s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  }
+  .secret-inner .big {
+    font-size: 2rem;
+    font-weight: 900;
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  footer {
+    margin-top: 70px;
+    font-size: 0.95rem;
+    color: rgba(90, 58, 106, 0.8);
+    font-style: italic;
+  }
+
+  /* Плаваючі серця */
+  .heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 24px;
+    animation: floatUp 6s linear forwards;
+    pointer-events: none;
+    z-index: 997;
+  }
+  @keyframes floatUp {
+    to { transform: translateY(-110vh) scale(1.4) rotate(20deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="hero">
+    <div class="cake">🎂</div>
+    <h1>З Днем народження, Анно!</h1>
+    <p class="subtitle">🌷 Найдорожча, найніжніша, найяскравіша 🌷</p>
+    <div class="counter-box">
+      ✨ Ти сьогодні святкуєш ювілей за віком ✨<br>
+      <span id="seconds">0</span> секунд щастя вже розпочалося!
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <span class="emoji">💖</span>
+      <h3>Ти — моя опора</h3>
+      <p>Мамо, ти завжди поруч — і в радості, і в сльозах. Твоя любов — найсильніша магія у світі.</p>
+    </div>
+    <div class="card">
+      <span class="emoji">🌟</span>
+      <h3>Твоя усмішка</h3>
+      <p>Коли ти усміхаєшся, навіть похмурий день стає сонячним. Не переставай сяяти!</p>
+    </div>
+    <div class="card">
+      <span class="emoji">🍀</span>
+      <h3>Щастя без меж</h3>
+      <p>Бажаю тобі стільки щастя, скільки зірок на небі, і здоров'я, міцного як камінь.</p>
+    </div>
+    <div class="card">
+      <span class="emoji">🎈</span>
+      <h3>Мрії збуваються</h3>
+      <p>Хай кожен твій день буде наповнений теплом, радістю і приємними сюрпризами!</p>
+    </div>
+    <div class="card">
+      <span class="emoji">🌸</span>
+      <h3>Ти — найкраща</h3>
+      <p>Немає на світі мами кращої за тебе. Дякую за все, що ти для мене робиш!</p>
+    </div>
+    <div class="card">
+      <span class="emoji">🥂</span>
+      <h3>Довгих літ</h3>
+      <p>Нехай попереду будуть яскраві роки, сповнені сміху, подорожей і любові!</p>
+    </div>
+  </div>
+
+  <button class="surprise-btn" id="btn">🎁 Натисни на сюрприз!</button>
+
+  <div id="secret">
+    <div class="secret-inner">
+      <span class="big">💌 Мамо, це тобі 💌</span>
+      Дякую тобі за кожен день, за кожну ніч, коли ти не спала через мене, за кожну усмішку і кожне слово підтримки.<br><br>
+      Ти — найкраща мама на світі. Я тебе безмежно люблю! ❤️<br><br>
+      <strong>З Днем народження, рідна! 🎉🎂💐</strong>
+    </div>
+  </div>
+
+  <footer>Створено з любов'ю ❤️ спеціально для найкращої мами Анни</footer>
+</div>
+
+<script>
+  // Конфеті
+  const colors = ['#ff6b9d', '#c44dff', '#6b9dff', '#ffb86b', '#6bffb8', '#ff6b6b'];
+  function createConfetti() {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.width = (6 + Math.random() * 8) + 'px';
+    el.style.height = (6 + Math.random() * 8) + 'px';
+    el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    const duration = 3 + Math.random() * 3;
+    el.style.animationDuration = duration + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), duration * 1000);
+  }
+  setInterval(createConfetti, 200);
+
+  // Пелюстки
+  const petals = ['🌸', '🌺', '🌷', '💮', '🏵️', '💐'];
+  function createPetal() {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = petals[Math.floor(Math.random() * petals.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    const duration = 5 + Math.random() * 5;
+    el.style.animationDuration = duration + 's';
+    el.style.fontSize = (16 + Math.random() * 16) + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), duration * 1000);
+  }
+  setInterval(createPetal, 600);
+
+  // Серця
+  function createHeart() {
+    const el = document.createElement('div');
+    el.className = 'heart';
+    el.textContent = ['❤️','💖','💕','💗','💓'][Math.floor(Math.random() * 5)];
+    el.style.left = Math.random() * 100 + 'vw';
+    const duration = 4 + Math.random() * 3;
+    el.style.animationDuration = duration + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), duration * 1000);
+  }
+  setInterval(createHeart, 900);
+
+  // Картки з анімацією при скролі
+  const cards = document.querySelectorAll('.card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('show'), i * 120);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  cards.forEach(c => observer.observe(c));
+
+  // Лічильник секунд
+  const secondsEl = document.getElementById('seconds');
+  let seconds = 0;
+  const startTime = Date.now();
+  function updateCounter() {
+    seconds = Math.floor((Date.now() - startTime) / 1000);
+    secondsEl.textContent = seconds;
+  }
+  setInterval(updateCounter, 1000);
+
+  // Кнопка-сюрприз
+  const btn = document.getElementById('btn');
+  const secret = document.getElementById('secret');
+  btn.addEventListener('click', () => {
+    secret.classList.toggle('open');
+    if (secret.classList.contains('open')) {
+      btn.textContent = '🎉 Сюрприз відкрито! 🎉';
+      // Великий залп конфеті
+      for (let i = 0; i < 60; i++) {
+        setTimeout(createConfetti, i * 30);
+      }
+      for (let i = 0; i < 20; i++) {
+        setTimeout(createHeart, i * 60);
+      }
+      secret.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      btn.textContent = '🎁 Натисни на сюрприз!';
+    }
+  });
+</script>
+
+</body>
+</html>
